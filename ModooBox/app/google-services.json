@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "39308674769",
+    "project_id": "modoobox-20409",
+    "storage_bucket": "modoobox-20409.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:39308674769:android:0d92cc40e057f8e064a7f0",
+        "android_client_info": {
+          "package_name": "com.modoo.modoobox"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBiYm_HR7L7M6KE9pZNjNyLW2o9Np2s0pc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

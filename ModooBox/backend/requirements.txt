@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pymysql
+python-dotenv
+python-jose[cryptography]
+httpx
+openai
+python-multipart
+boto3
+firebase_admin
+pytz

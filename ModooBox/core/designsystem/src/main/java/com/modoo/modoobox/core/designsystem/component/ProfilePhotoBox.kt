@@ -1,0 +1,81 @@
+package com.modoo.modoobox.core.designsystem.component
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.layout.ContentScale
+import coil3.compose.rememberAsyncImagePainter
+import android.net.Uri
+import androidx.compose.material3.Icon
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.vectorResource
+import coil3.compose.AsyncImage
+import com.modoo.modoobox.core.designsystem.R
+
+@Composable
+fun ProfilePhotoBox(
+    modifier: Modifier = Modifier,
+    photoUri: String = "",
+) {
+    BoxWithConstraints(
+        modifier = modifier.fillMaxSize()
+    ) {
+        if (photoUri.isNotBlank()) {
+            val imageWidth = maxWidth
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .width(imageWidth)
+                    .height(imageWidth)
+                    .clip(CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                when {
+                    photoUri.startsWith("content://") -> {
+                        Image(
+                            painter = rememberAsyncImagePainter(Uri.parse(photoUri)),
+                            contentDescription = "선택한 프로필 사진",
+                            modifier = Modifier.fillMaxSize(),
+                            contentScale = ContentScale.Crop,
+                            alignment = Alignment.Center
+                        )
+                    }
+
+                    photoUri.startsWith("http://") || photoUri.startsWith("https://") -> {
+                        AsyncImage(
+                            model = photoUri,
+                            contentDescription = "프로필 사진",
+                            modifier = Modifier.fillMaxSize(),
+                            contentScale = ContentScale.Crop
+                        )
+                    }
+
+                    else -> {
+                        Icon(
+                            modifier = Modifier.fillMaxSize(),
+                            imageVector = ImageVector.vectorResource(R.drawable.image_profile_default),
+                            contentDescription = "Profile Image",
+                            tint = Color.Unspecified,
+                        )
+                    }
+                }
+            }
+        } else {
+            Icon(
+                modifier = Modifier.fillMaxSize(),
+                imageVector = ImageVector.vectorResource(R.drawable.image_profile_default),
+                contentDescription = "Profile Image",
+                tint = Color.Unspecified,
+            )
+        }
+    }
+}
